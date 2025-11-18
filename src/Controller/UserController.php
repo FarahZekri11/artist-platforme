@@ -22,6 +22,49 @@ final class UserController extends AbstractController
         ]);
     }
 
+    
+
+/*
+#[Route('/add', name: 'app_user_add', methods: ['GET'])]
+public function add(EntityManagerInterface $entityManager): Response
+{
+    $user = new User();
+    
+    $user->setNom('Dupont');
+    $user->setPrenom('Jean');
+    $user->setEmail('jean.dupont@example.com');
+    
+    // Plain password (not hashed) – works only if you're NOT using Symfony Security
+    $user->setPassword('123456');
+    
+    $user->setRoles(['ROLE_USER']);
+
+    $entityManager->persist($user);
+    $entityManager->flush();
+
+    return $this->render('user/success.html.twig', [
+        'message' => 'Utilisateur ajouté ! ID = ' . $user->getId(),
+    ]);
+}*/
+
+    
+#[Route('/add', name: 'app_user_add')]
+public function add(EntityManagerInterface $entityManager): Response
+{
+    $user = (new User())
+        ->setNom('Toto')
+        ->setPrenom('Titi')
+        ->setEmail('toto@example.com')
+        ->setPassword('123456')        // plain text, no hash
+        ->setRoles(['ROLE_USER']);
+
+    $entityManager->persist($user);
+    $entityManager->flush();
+
+    return new Response('Utilisateur ajouté ! ID = ' . $user->getId());
+}
+
+
     #[Route('/new', name: 'app_user_new', methods: ['GET', 'POST'])]
     public function new(Request $request, EntityManagerInterface $entityManager): Response
     {

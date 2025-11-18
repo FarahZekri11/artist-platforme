@@ -19,16 +19,15 @@ class User
     #[ORM\Column(length: 255)]
     private ?string $prenom = null;
 
-
-
     #[ORM\Column]
     private array $roles = [];
 
     #[ORM\Column(length: 255)]
     private ?string $password = null;
 
+    // Fixed: property name is lowercase "email"
     #[ORM\Column(length: 255)]
-    private ?string $Email = null;
+    private ?string $email = null;
 
     public function getId(): ?int
     {
@@ -43,7 +42,6 @@ class User
     public function setNom(string $nom): static
     {
         $this->nom = $nom;
-
         return $this;
     }
 
@@ -55,11 +53,8 @@ class User
     public function setPrenom(string $prenom): static
     {
         $this->prenom = $prenom;
-
         return $this;
     }
-
- 
 
     public function getRoles(): array
     {
@@ -69,7 +64,6 @@ class User
     public function setRoles(array $roles): static
     {
         $this->roles = $roles;
-
         return $this;
     }
 
@@ -81,7 +75,19 @@ class User
     public function setPassword(string $password): static
     {
         $this->password = $password;
+        return $this;
+    }
 
+    // GETTER FOR EMAIL
+    public function getEmail(): ?string
+    {
+        return $this->email;
+    }
+
+    // SETTER FOR EMAIL
+    public function setEmail(string $email): static
+    {
+        $this->email = $email;
         return $this;
     }
 }
