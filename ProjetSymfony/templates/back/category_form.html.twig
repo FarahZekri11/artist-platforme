@@ -3,9 +3,22 @@
 {% block body %}
     <div class="container my-5">
         <h2>{{ category is defined ? 'Modifier' : 'Ajouter' }} une catégorie</h2>
-        {{ form_start(form) }}
-        {{ form_row(form.nom) }}
-        {{ form_row(form.description) }}
+        {{ form_start(form,{'attr': {'novalidate': 'novalidate'}} ) }}
+{#        {{ form_start(form) }}#}
+{#        {{ form_row(form.nom) }}#}
+{#        {{ form_row(form.description) }}#}
+        <table>
+            <tr>
+                <td>{{ form_label(form.nom,"Nom") }}</td>
+                <td>{{ form_widget(form.nom) }}</td>
+                <td>{{ form_errors(form.nom) }}</td>
+            </tr>
+            <tr>
+                <td>{{ form_label(form.description,"Description") }}</td>
+                <td>{{ form_widget(form.description) }}</td>
+                <td>{{ form_errors(form.description) }}</td>
+            </tr>
+        </table>
         <button class="btn btn-success mt-3">Enregistrer</button>
         {{ form_end(form) }}
     </div>

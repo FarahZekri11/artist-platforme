@@ -5,6 +5,7 @@ namespace App\Entity;
 use Doctrine\ORM\Mapping as ORM;
 use Symfony\Component\HttpFoundation\File\File;
 use Vich\UploaderBundle\Mapping\Annotation as Vich;
+use Symfony\Component\Validator\Constraints as Assert;
 
 #[ORM\Entity]
 #[Vich\Uploadable]
@@ -16,15 +17,18 @@ class Oeuvre
     private $id;
 
     #[ORM\Column(type: 'string', length: 255)]
+    #[Assert\NotBlank(message: 'Titre obligatoire')]
     private ?string $titre = null;
 
     #[ORM\Column(type: 'text', nullable: true)]
+    #[Assert\NotBlank(message: 'Derscription obligatoire')]
     private ?string $description = null;
 
     #[ORM\Column(type: 'float', nullable: true)]
     private ?float $prix = null;
 
     #[ORM\ManyToOne(targetEntity: Category::class)]
+    #[Assert\NotBlank(message: 'Category obligatoire')]
     private ?Category $category = null;
 
     #[Vich\UploadableField(mapping: 'oeuvre_images', fileNameProperty: 'imageName')]
